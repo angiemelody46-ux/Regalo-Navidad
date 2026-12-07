@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Regalo de Navidad ha Llegado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b132b;
+      --bg-mid: #1c2541;
+      --gold: #e0b354;
+      --gold-light: #f6e0a2;
+      --cream: #fffcf5;
+      --text-dark: #1e2433;
+      --text-muted: #5c6475;
+      --accent-warm: #c85a32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1f2d52 0%, var(--bg-deep) 75%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de estrellas sutiles */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 80px 120px, var(--gold-light), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 150px 60px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 250px 180px, var(--gold), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 320px 40px, #fff, rgba(0,0,0,0));
+      background-size: 350px 250px;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Pantalla 1: Bienvenida */
+    .welcome-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: rgba(28, 37, 65, 0.72);
+      border: 1px solid rgba(224, 179, 84, 0.35);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .gift-icon {
+      font-size: 4.5rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(224, 179, 84, 0.16);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .welcome-card h1 {
+      font-size: 2.6rem;
+      line-height: 1.15;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .welcome-card p {
+      color: #d6deeb;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold) 0%, #c89432 100%);
+      color: #141926;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.95rem 1.8rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(224, 179, 84, 0.3);
+      width: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(224, 179, 84, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(224, 179, 84, 0.35);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(224, 179, 84, 0.16);
+      box-shadow: none;
+    }
+
+    /* Pantalla 2: Formulario */
+    .form-card {
+      background: var(--cream);
+      color: var(--text-dark);
+      padding: 2.2rem 1.75rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-card h2 {
+      font-size: 2.1rem;
+      color: var(--bg-deep);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .field {
+      margin-bottom: 1.35rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+      color: var(--bg-mid);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid #d5dbe6;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Pantalla 3: Regalo y Sobre */
+    .reveal-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .reveal-header h2 {
+      font-size: 2.4rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .reveal-header p {
+      color: #d6deeb;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    /* Sobre interactivo */
+    .envelope-box {
+      background: linear-gradient(145deg, #233054, #17203a);
+      border: 2px dashed var(--gold);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s, background 0.25s;
+      margin-bottom: 1.5rem;
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.02);
+      background: linear-gradient(145deg, #2a3963, #1b2644);
+    }
+
+    .envelope-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .letter-paper {
+      display: none;
+      background: var(--cream);
+      color: var(--text-dark);
+      padding: 2.2rem 1.8rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border-top: 6px solid var(--gold);
+      margin-bottom: 2rem;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .letter-paper.open {
+      display: block;
+    }
+
+    .letter-paper h3 {
+      font-size: 2rem;
+      color: var(--bg-deep);
+      margin-bottom: 1rem;
+    }
+
+    .letter-paper p {
+      line-height: 1.72;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .verse-box {
+      background: #f5efe0;
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1.3rem 0;
+    }
+
+    .verse-ref {
+      font-weight: 700;
+      color: var(--accent-warm);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .verse-text {
+      font-style: italic;
+      color: #2b3242;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Menú de exploración */
+    .explore-grid {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .explore-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(224, 179, 84, 0.3);
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .explore-card:hover {
+      background: rgba(224, 179, 84, 0.16);
+      transform: translateX(4px);
+    }
+
+    .explore-card h4 {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .explore-card span {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    /* Secciones extra (Origen, Salvación, Ánimo) */
+    .content-card {
+      background: var(--cream);
+      color: var(--text-dark);
+      padding: 2rem 1.6rem;
+      border-radius: 22px;
+      margin-bottom: 1.2rem;
+    }
+
+    .content-card h2 {
+      font-size: 2.1rem;
+      color: var(--bg-deep);
+      margin-bottom: 0.9rem;
+    }
+
+    .content-card p {
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .mood-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .mood-btn {
+      padding: 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid #d5dbe6;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--bg-deep);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mood-btn:hover, .mood-btn.selected {
+      background: var(--bg-deep);
+      color: var(--gold-light);
+      border-color: var(--bg-deep);
+    }
+
+    .mood-result {
+      display: none;
+      background: #f5efe0;
+      padding: 1.3rem;
+      border-radius: 14px;
+      border-left: 4px solid var(--accent-warm);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .mood-result.visible {
+      display: block;
+    }
+
+    .share-bar {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    /* Firma sutil en la esquina */
+    .watermark-initials {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: rgba(246, 224, 162, 0.22);
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+    }
+
+    /* Nieve cayendo suavemente */
+    .snow-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 40px 60px, #fff 100%, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 140px 210px, #fff 100%, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 260px 90px, #fff 100%, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 410px 280px, #fff 100%, rgba(0,0,0,0)),
+        radial-gradient(2.5px 2.5px at 560px 150px, #fff 100%, rgba(0,0,0,0));
+      background-size: 620px 620px;
+      animation: snowFall 20s linear infinite;
+      opacity: 0.45;
+    }
+
+    .snow-layer.slow {
+      background-size: 420px 420px;
+      animation-duration: 30s;
+      opacity: 0.25;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-620px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Ilustración dentro de la carta */
+    .letter-illustration {
+      text-align: center;
+      margin: 1.2rem auto 1.5rem;
+      padding: 0.85rem 1rem;
+      max-width: 300px;
+      background: #f9f2df;
+      border: 1px solid rgba(224, 179, 84, 0.45);
+      border-radius: 16px;
+    }
+
+    .letter-illustration-caption {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="snow-layer"></div>
+  <div class="snow-layer slow"></div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://www.dropbox.com/scl/fi/z7kvlu84a4t1teo9ss5bc/Silent-Night-Emily-Burak-Violin-Christmas-Fireside-Sessions-Live-Performance.mp3?rlkey=bmv62kqwciel45ta47c6sddpt&st=fzzprmei&raw=1" type="audio/mpeg" />
+  </audio>
+
+  <button
+    id="music-toggle"
+    type="button"
+    onclick="toggleMusic()"
+    style="
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 20;
+      background: rgba(28, 37, 65, 0.85);
+      color: #f6e0a2;
+      border: 1px solid rgba(224, 179, 84, 0.45);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    "
+  >
+    🎵 Música: Off
+  </button>
+
+  <main class="container">
+    <!-- PANTALLA 1: BIENVENIDA -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <span class="badge">Mensaje Especial de Navidad</span>
+        <div class="gift-icon">🎁</div>
+        <h1>¡Tu regalo ha llegado!</h1>
+        <p>
+          Alguien pensó en ti en esta época tan especial y quiso enviarte un detalle que no viene envuelto en papel, sino lleno de esperanza y propósito.
+        </p>
+        <button class="btn" onclick="goToScreen('screen-questions')">
+          Descubrir mi regalo ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: PREGUNTAS -->
+    <section id="screen-questions" class="screen">
+      <div class="form-card">
+        <h2>Antes de abrirlo...</h2>
+        <p class="subtitle">Responde estas 3 breves preguntas para preparar tu carta personal.</p>
+
+        <form id="gift-form" onsubmit="prepareGift(event)">
+          <div class="field">
+            <label for="user-name">1. ¿Cuál es tu nombre?</label>
+            <input type="text" id="user-name" placeholder="Escribe tu nombre aquí" required />
+          </div>
+
+          <div class="field">
+            <label for="user-age">2. ¿Cuántos años tienes?</label>
+            <input type="number" id="user-age" min="5" max="110" placeholder="Ej. 20" required />
+          </div>
+
+          <div class="field">
+            <label for="user-struggle">3. ¿Qué has enfrentado o vivido con más fuerza este año?</label>
+            <select id="user-struggle" required>
+              <option value="" disabled selected>Elige la opción que más se parezca...</option>
+              <option value="ansiedad">Ansiedad, miedo o incertidumbre por el futuro</option>
+              <option value="tristeza">Tristeza, duelos o momentos de soledad</option>
+              <option value="cansancio">Cansancio extremo, estrés o falta de fuerzas</option>
+              <option value="problemas">Dificultades familiares, económicas o decisiones difíciles</option>
+              <option value="gratitud">Agradecimiento por lo vivido, buscando crecer más en fe</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn">Abrir mi regalo 🎁</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: EL REGALO Y LA CARTA -->
+    <section id="screen-gift" class="screen">
+      <div class="reveal-header">
+        <span class="badge">El Mayor Regalo</span>
+        <h2>La Salvación en Jesús</h2>
+        <p>
+          Más allá de las luces y los obsequios materiales, el verdadero regalo de esta Navidad es el amor de Dios haciéndose cercano a nosotros a través de Jesús.
+        </p>
+      </div>
+
+      <!-- Sobre cerrado -->
+      <div id="envelope-trigger" class="envelope-box" onclick="openLetter()">
+        <span class="envelope-emoji">✉️</span>
+        <h3 class="serif" style="font-size: 1.7rem; color: var(--gold-light); margin-bottom: 0.3rem;">
+          Para: <span id="envelope-name">Ti</span>
+        </h3>
+        <p style="font-size: 0.92rem; color: #d6deeb;">Toca el sobre para abrir tu carta personal</p>
+      </div>
+
+      <!-- Carta abierta (sin IDs duplicados) -->
+      <article id="personal-letter" class="letter-paper">
+        <h3>Querido/a <span id="letter-name"></span>,</h3>
+      
+        <div class="letter-illustration" style="max-width: 100%; padding: 0.4rem; background: transparent; border: none;">
+          <img
+            src="jesus-nacimiento-cruz.jpg.jpg"
+            alt="Nacimiento de Jesús en Belén y cruz con corona de espinas"
+            style="width: 100%; max-height: 210px; object-fit: cover; border-radius: 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);"
+          />
+        </div>
+
+        <p id="letter-age-msg"></p>
+        <p id="letter-struggle-msg"></p>
+
+        <div class="verse-box">
+          <span class="verse-ref" id="letter-verse-ref"></span>
+          <p class="verse-text" id="letter-verse-text"></p>
+        </div>
+
+        <p>
+          Recuerda siempre que no caminas solo/a. Esta Navidad, el cielo nos recuerda que hay esperanza nueva para tu vida.
+        </p>
+      </article>
+
+      <!-- Opciones extra -->
+      <div class="explore-grid">
+        <div class="explore-card" onclick="goToScreen('screen-origin')">
+          <div>
+            <h4>🌟 El origen de la Navidad y el nacimiento de Jesús</h4>
+            <span>Descubre la historia real detrás de esta celebración</span>
+          </div>
+          <span>→</span>
+        </div>
+
+        <div class="explore-card" onclick="goToScreen('screen-salvation')">
+          <div>
+            <h4>✝️ El regalo de la Salvación para nosotros</h4>
+            <span>Qué significa este obsequio de amor y cómo recibirlo</span>
+          </div>
+          <span>→</span>
+        </div>
+
+        <div class="explore-card" onclick="goToScreen('screen-moods')">
+          <div>
+            <h4>💛 Promesas bíblicas según tu estado de ánimo</h4>
+            <span>Elige cómo te sientes hoy y lee una palabra para ti</span>
+          </div>
+          <span>→</span>
+        </div>
+      </div>
+
+      <div class="share-bar">
+        <button class="btn btn-secondary" onclick="sharePage()">
+          Compartir este regalo por WhatsApp 📲
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4A: ORIGEN DE LA NAVIDAD -->
+    <section id="screen-origin" class="screen">
+      <div class="content-card">
+        <h2>El Origen de la Navidad y el Nacimiento de Jesús</h2>
+        <p>
+          La Navidad nació hace más de dos mil años no en un palacio ni rodeada de lujos, sino en un humilde pesebre en Belén. Dios eligió entrar en nuestra historia de la manera más cercana posible: naciendo como un bebé.
+        </p>
+        <p>
+          Mientras unos pastores cuidaban sus rebaños de noche, un ángel les anunció una noticia de gran gozo para todo el mundo: había nacido el Salvador, Cristo el Señor.Aunque no se sabe realmente cuando fue exactamente la fecha de nacimiento, lo importante es recordar que Jesus vino a este mundo por nosotros 🩷.
+        </p>
+
+        <div class="verse-box">
+          <span class="verse-ref">Lucas 2:10-11 (RVR1960)</span>
+          <p class="verse-text">
+            Pero el ángel les dijo: «No teman, que les traigo una buena noticia, que será para todo el pueblo motivo de mucha alegría. Hoy, en la ciudad de David, les ha nacido un Salvador, que es Cristo el Señor.
+          </p>
+        </div>
+
+        <p>
+          Por eso celebramos la Navidad: no es solo una fecha en el calendario, sino el recordatorio de que la luz de Jesús vino a iluminar nuestra oscuridad.
+        </p>
+      </div>
+      <button class="btn btn-secondary" onclick="goToScreen('screen-gift')">← Volver a mi regalo</button>
+    </section>
+
+    <!-- PANTALLA 4B: MENSAJE DE SALVACIÓN -->
+    <section id="screen-salvation" class="screen">
+      <div class="content-card">
+        <h2>El Regalo de la Salvación</h2>
+        <p>
+          Un regalo verdadero no se compra ni se gana por mérito propio; alguien más paga el precio por amor y lo ofrece con las manos abiertas. Eso mismo hizo Dios por nosotros.
+        </p>
+        <p>
+          A través de la vida, muerte y resurrección de Jesús, Dios nos ofrece perdón, paz con Él y una vida nueva que comienza hoy y dura para siempre.
+        </p>
+
+        <div class="verse-box">
+          <span class="verse-ref">Juan 3:16 y Romanos 6:23 (RVR1960)</span>
+          <p class="verse-text">
+            'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree no se pierda, sino que tenga vida eterna.'
+          </p>
+        </div>
+
+        <p>
+          <strong>¿Te gustaría recibir este regalo hoy?</strong> Puedes hacer esta sencilla oración desde tu corazón: <em>"Señor Jesús, gracias por venir a este mundo por amor a mí. Hoy abro mi corazón, te pido perdón y te recibo como mi Salvador y guía. Amén."</em>
+        </p>
+      </div>
+      <button class="btn btn-secondary" onclick="goToScreen('screen-gift')">← Volver a mi regalo</button>
+    </section>
+
+    <!-- PANTALLA 4C: CITAS SEGÚN ESTADO DE ÁNIMO -->
+    <section id="screen-moods" class="screen">
+      <div class="content-card">
+        <h2>¿Cómo te sientes hoy?</h2>
+        <p>Selecciona tu estado de ánimo para leer una promesa especial:</p>
+
+        <div class="mood-buttons">
+          <button class="mood-btn" onclick="showMood('triste', this)">😢 Triste</button>
+          <button class="mood-btn" onclick="showMood('ansioso', this)">😰 Ansioso/a</button>
+          <button class="mood-btn" onclick="showMood('cansado', this)">😮‍💨 Cansado/a</button>
+          <button class="mood-btn" onclick="showMood('solo', this)">🌧️ Solo/a</button>
+          <button class="mood-btn" onclick="showMood('sinfuerzas', this)">🥀 Sin fuerzas</button>
+          <button class="mood-btn" onclick="showMood('agradecido', this)">🙌 Agradecido/a</button>
+        </div>
+
+        <div id="mood-display" class="mood-result">
+          <span class="verse-ref" id="mood-ref"></span>
+          <p class="verse-text" id="mood-verse" style="margin-bottom: 0.7rem;"></p>
+          <p id="mood-note" style="margin-bottom: 0; font-size: 0.94rem;"></p>
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="goToScreen('screen-gift')">← Volver a mi regalo</button>
+    </section>
+  </main>
+  <div class="watermark-initials">A.M.R.G</div>
+
+  <script>
+    // Datos personalizados según la lucha del año
+    const struggleData = {
+      ansiedad: {
+        message: "Sé que este año trajo momentos de mucha inquietud y pensamientos que pesaban sobre tu mente. Pero Jesús te invita hoy a soltar esa carga y descansar en su paz, una paz que no depende de que todo esté resuelto, sino de saber que Él tiene el control.",
+        ref: "Filipenses 4:6-7 (RVR1960)",
+        verse: "Regocíjense en el Señor siempre. Y otra vez les digo, ¡regocíjense! Que la gentileza de ustedes sea conocida de todos los hombres. El Señor está cerca. No se preocupen por nada. Que sus peticiones sean conocidas delante de Dios en toda oración y ruego, con acción de gracias,"
+      },
+      tristeza: {
+        message: "Este año tuvo días grises y lágrimas que quizá pocos vieron, pero Dios vio cada una de ellas. Jesús no es indiferente a tu dolor; Él se acerca a los corazones heridos para abrazarlos y devolverles poco a poco la alegría.",
+        ref: "Salmos 34:18 (RVR1960)",
+        verse: "'Cercano está el Señor para salvar a los que tienen roto el corazón y el espíritu."
+      },
+      cansancio: {
+        message: "Has dado mucho de ti este año y es normal sentir que las fuerzas se agotan. El regalo de Jesús para ti hoy no es exigirte más, sino ofrecerte descanso verdadero para tu alma y renovar tus energías.",
+        ref: "Mateo 11:28 (RVR1960)",
+        verse: "'Vengan a mí todos ustedes, los agotados de tanto trabajar, que yo los haré descansar."
+      },
+      problemas: {
+        message: "Enfrentar dificultades familiares, económicas o decisiones complejas requiere mucha valentía. Hoy Dios te recuerda que Él abre caminos donde parece no haber salida y te dará sabiduría para cada paso que viene.",
+        ref: "Isaías 41:10 (RVR1960)",
+        verse: "No tengas miedo, que yo estoy contigo; no te desanimes, que yo soy tu Dios. Yo soy quien te da fuerzas, y siempre te ayudaré; siempre te sostendré con mi justiciera mano derecha."
+      },
+      gratitud: {
+        message: "Qué hermoso cerrar el año con un corazón agradecido. Cada bendición que recibiste este año es una muestra de la fidelidad de Dios, y lo mejor es que Su amor sigue preparando cosas buenas para tu vida.",
+        ref: "Salmos 103:2 (RVR1960)",
+        verse: "'¡Bendice, alma mía, al Señor, y no olvides ninguna de sus bendiciones!"
+      }
+    };
+
+    // Datos según estado de ánimo
+    const moodData = {
+      triste: {
+        ref: "Salmos 147:3 (RVR1960)",
+        verse: "El Señor reanima a los descorazonados, y sana sus heridas.",
+        note: "Dios está cerca de ti hoy para sanar tu corazón con ternura."
+      },
+      ansioso: {
+        ref: "1 Pedro 5:7 (RVR1960)",
+        verse: "Descarguen en él todas sus angustias, porque él tiene cuidado de ustedes.",
+        note: "Puedes entregarle a Dios todo lo que te preocupa, porque Él cuida de ti."
+      },
+      cansado: {
+        ref: "Isaías 40:29 (RVR1960)",
+        verse: "'El Señor da fuerzas al cansado, y aumenta la fuerza del que desmaya.",
+        note: "Cuando tus fuerzas se acaban, las fuerzas de Dios comienzan a sostenerte."
+      },
+      solo: {
+        ref: "Mateo 28:20 (RVR1960)",
+        verse: "Enséñenles a cumplir todas las cosas que les he mandado. Y yo estaré con ustedes todos los días, hasta el fin del mundo. Amén.",
+        note: "La promesa de Jesús es estar contigo todos los días, sin excepción."
+      },
+      sinfuerzas: {
+        ref: "2 Corintios 12:9 (RVR1960)",
+        verse: "Pero él me ha dicho: «Con mi gracia tienes más que suficiente, porque mi poder se perfecciona en la debilidad.» Por eso, con mucho gusto habré de enorgullecerme en mis debilidades, para que el poder de Cristo repose en mí.",
+        note: "No necesitas poder con todo; el amor de Dios te basta hoy."
+      },
+      agradecido: {
+        ref: "1 Tesalonicenses 5:18 (RVR1960)",
+        verse: "'Den gracias a Dios en todo, porque esta es su voluntad para ustedes en Cristo Jesús.",
+        note: "La gratitud mantiene tu corazón conectado con la bondad de Dios."
+      }
+    };
+
+    let isMusicPlaying = false;
+
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (screenId === 'screen-questions' && !isMusicPlaying) {
+        const audio = document.getElementById("bg-music");
+        const btn = document.getElementById("music-toggle");
+        if (audio) {
+          audio.volume = 0.45;
+          audio.play().then(() => {
+            isMusicPlaying = true;
+            if (btn) btn.textContent = "🎵 Música: On";
+          }).catch(() => {});
+        }
+      }
+    }
+
+    function prepareGift(event) {
+      event.preventDefault();
+      const name = document.getElementById('user-name').value.trim();
+      const age = parseInt(document.getElementById('user-age').value, 10);
+      const struggle = document.getElementById('user-struggle').value;
+
+      document.getElementById('envelope-name').textContent = name;
+      document.getElementById('letter-name').textContent = name;
+
+      let ageMessage = "";
+      if (age < 18) {
+        ageMessage = `A tus ${age} años tienes toda una vida por delante, llena de sueños, aprendizajes y pasos importantes. Dios conoce tus metas y quiere caminar contigo desde hoy.`;
+      } else if (age <= 35) {
+        ageMessage = `A tus ${age} años, en medio de decisiones, proyectos y retos propios de esta etapa, Dios quiere recordarte que tu propósito está seguro en Sus manos.`;
+      } else if (age <= 59) {
+        ageMessage = `A tus ${age} años has recorrido un camino valioso, cargando responsabilidades y experiencias. Hoy Dios quiere renovar tu esperanza y llenar tu hogar de paz.`;
+      } else {
+        ageMessage = `A tus ${age} años tu vida es testimonio de experiencias y sabiduría. Hoy Jesús te abraza con gratitud y te recuerda que Su amor te acompaña cada día.`;
+      }
+
+      const selectedStruggle = struggleData[struggle];
+      document.getElementById('letter-age-msg').textContent = ageMessage;
+      document.getElementById('letter-struggle-msg').textContent = selectedStruggle.message;
+      document.getElementById('letter-verse-ref').textContent = selectedStruggle.ref;
+      document.getElementById('letter-verse-text').textContent = selectedStruggle.verse;
+
+      document.getElementById('envelope-trigger').style.display = 'block';
+      document.getElementById('personal-letter').classList.remove('open');
+
+      goToScreen('screen-gift');
+    }
+
+    function openLetter() {
+      document.getElementById('envelope-trigger').style.display = 'none';
+      document.getElementById('personal-letter').classList.add('open');
+    }
+
+    function showMood(moodKey, btnElement) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btnElement.classList.add('selected');
+
+      const data = moodData[moodKey];
+      document.getElementById('mood-ref').textContent = data.ref;
+      document.getElementById('mood-verse').textContent = data.verse;
+      document.getElementById('mood-note').textContent = data.note || "";
+      document.getElementById('mood-display').classList.add('visible');
+    }
+
+    function sharePage() {
+      const text = encodeURIComponent("¡Tu regalo de Navidad ha llegado! 🎁✨ Ábrelo aquí: " + window.location.href);
+      window.open("https://wa.me/?text=" + text, "_blank");
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const btn = document.getElementById("music-toggle");
+      if (!audio || !btn) return;
+
+      if (!isMusicPlaying) {
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          btn.textContent = "🎵 Música: On";
+        }).catch(() => {
+          btn.textContent = "⚠️ Sin audio";
+        });
+      } else {
+        audio.pause();
+        isMusicPlaying = false;
+        btn.textContent = "🎵 Música: Off";
+      }
+    }
+  </script>
+</body>
+</html>
